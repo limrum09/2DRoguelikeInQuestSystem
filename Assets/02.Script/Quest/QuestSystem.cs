@@ -70,6 +70,8 @@ public class QuestSystem : MonoBehaviour
 
     private void Awake()
     {
+        ApplicationQuitListener.OnApplicationQuitEvent += HandleOnApplicationQuit;
+
         questDatabase = Resources.Load<QuestDatabase>("Quest");
         achievementDatabase = Resources.Load<QuestDatabase>("Achievement");
 
@@ -83,10 +85,21 @@ public class QuestSystem : MonoBehaviour
         }
     }
 
-    private void OnApplicationQuit()
+    /*private void OnApplicationQuit()
     {
         // 오류나 버그가 나면 저장 못함
         isApplicationQuitting = false;
+        Save();
+    }*/
+
+    private void OnDestroy()
+    {
+        ApplicationQuitListener.OnApplicationQuitEvent -= HandleOnApplicationQuit;
+    }
+
+    private void HandleOnApplicationQuit()
+    {
+        isApplicationQuitting = true;
         Save();
     }
 
